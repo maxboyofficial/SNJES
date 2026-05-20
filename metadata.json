@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Shree Navin Jyoti English School",
+  "description": "Official website for Shree Navin Jyoti English School, Nagarjun-8, Bhimdhunga. Academic excellence and holistic development.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

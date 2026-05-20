@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "DM Sans", sans-serif;
+
+  --color-navy: #0B1D3A;
+  --color-navy-mid: #152D58;
+  --color-gold: #D4A017;
+  --color-gold-light: #F0C040;
+  --color-cream: #FDF8EF;
+  --color-warm-white: #FFFDF8;
+  --color-text-dark: #1A1A2E;
+  --color-text-mid: #4A4A6A;
+  --color-text-light: #8888AA;
+  --color-accent-red: #C0392B;
+  --color-section-bg: #F4F0E8;
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-loader-pulse: loaderPulse 1.5s ease-in-out infinite;
+  --animate-hero-rotate: heroRotate 20s linear infinite;
+  --animate-hero-ring: heroRing 4s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes loaderPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(0.97); }
+  }
+  @keyframes heroRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes heroRing {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.03); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans bg-warm-white text-text-dark overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .reveal {
+    @apply opacity-0 translate-y-[20px] scale-110 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)];
+  }
+  .reveal.visible {
+    @apply opacity-100 translate-y-0 scale-100;
+  }
+  .text-outline-white {
+    -webkit-text-stroke: 0.5px #ffffff;
+    paint-order: stroke fill;
+    text-shadow: 
+      -0.5px -0.5px 0 #ffffff,
+       0.5px -0.5px 0 #ffffff,
+      -0.5px  0.5px 0 #ffffff,
+       0.5px  0.5px 0 #ffffff;
+  }
+  .text-white-blurry-outline {
+    color: #ffffff;
+    text-shadow: 
+      0 0 4px rgba(0, 0, 0, 0.95),
+      0 0 2px rgba(0, 0, 0, 0.95),
+      0 1px 2px rgba(0, 0, 0, 1);
+  }
+}
